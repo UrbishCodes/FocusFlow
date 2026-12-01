@@ -50,11 +50,27 @@ supabase functions deploy fallback-trigger
 
 ## Release flow
 
-GitHub Actions builds the Windows installer when you push a tag like `v0.1.0`.
+Releases are built by hand and uploaded to GitHub (there is no
+`.github/workflows/release.yml` — do not expect a tag push to build
+anything).
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+npm run tauri:build:windows   # NSIS installer -> src-tauri/target/release/bundle/nsis/
+npm run tauri:build:linux     # .deb + .AppImage + .rpm -> src-tauri/target/release/bundle/
+gh release create vX.Y.Z <artifacts...> --title vX.Y.Z --notes "..."
 ```
 
-The release workflow is in `/.github/workflows/release.yml`.
+Keep the version in sync in all three places before tagging:
+`package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`.
+
+## Supabase env (required for working auth)
+
+The desktop app reads these at Vite build time. Without them it still
+launches (local-only mode) but sign-in/sync will not work:
+
+```bash
+# .env in the repo root (gitignored, never commit it)
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+VITE_VAPID_PUBLIC_KEY=your-vapid-public-key   # optional, push only
+```

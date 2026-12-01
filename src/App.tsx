@@ -15,7 +15,6 @@ import { useWakeLock } from './hooks/useWakeLock';
 import { useNotifications } from './hooks/useNotification';
 import { BarChart3, Play, ArrowLeft } from 'lucide-react';
 import { getUserProfileId, savePushSubscription, supabase } from './lib/supabase';
-import UpdaterPrompt from './components/UpdaterPrompt';
 
 type View = 'selector' | 'active' | 'analytics' | 'complete';
 
@@ -301,7 +300,6 @@ export default function Root() {
   return (
     <AuthProvider>
       <App />
-      <UpdaterPrompt />
     </AuthProvider>
   );
 }
