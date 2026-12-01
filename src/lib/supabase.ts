@@ -1,7 +1,14 @@
 import { createClient } from '@supabase/supabase-js'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+// The desktop build must never hard-crash at import time when the
+// Supabase env vars weren't baked in at Vite build time (createClient
+// throws on a missing URL/key). Fall back to a placeholder so the app
+// still launches in local-only mode; auth calls then fail gracefully
+// instead of taking the whole app down.
+const supabaseUrl =
+  import.meta.env.VITE_SUPABASE_URL || 'https://placeholder.supabase.co'
+const supabaseAnonKey =
+  import.meta.env.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-key'
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
