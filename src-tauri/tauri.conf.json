@@ -23,12 +23,6 @@
     ],
     "withGlobalTauri": true
   },
-  "updater": {
-    "active": true,
-    "endpoints": [
-      "https://github.com/UrbishCodes/FocusFlow/releases/latest/download/update.json"
-    ]
-  },
   "bundle": {
     "active": true,
     "targets": "all",
