@@ -1,6 +1,6 @@
 {
   "productName": "FocusFlow",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "identifier": "com.focusflow.app",
   "build": {
     "frontendDist": "../dist",
@@ -26,12 +26,12 @@
   "updater": {
     "active": true,
     "endpoints": [
-      "https://github.com/UrbishGhimire/FocusFlow/releases/latest/download/update.json"
+      "https://github.com/UrbishCodes/FocusFlow/releases/latest/download/update.json"
     ]
   },
   "bundle": {
     "active": true,
-    "targets": "nsis",
+    "targets": "all",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
